@@ -304,10 +304,10 @@ export function buildArgs(
     args.push('coursierDependencyTree'); // coursier
   } else if (isSbt2OrLater(sbtVersion)) {
     args.unshift('--server');
-    args.push('set asciiGraphWidth := 999999999; dependencyTree');
+    args.push('set Global / asciiGraphWidth := 999999999; dependencyTree');
   } else {
     // enhance sbt default output width from 40 chars to the max
-    args.push('set asciiGraphWidth := 999999999');
+    args.push('set Global / asciiGraphWidth := 999999999');
     args.push('dependencyTree'); // sbt native
   }
 
