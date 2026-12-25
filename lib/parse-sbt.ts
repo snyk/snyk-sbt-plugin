@@ -9,7 +9,7 @@ export { parse, parseSbtPluginResults };
 const ANSI_CONTROL_SEQUENCE = /\u001b\[[0-9;?]*[A-Za-z]/g;
 const LOG_LEVEL_PREFIX = /^\[([a-z]+)\] ?/;
 const TREE_ENTRY = /^[ |]*\+-\S/;
-const ROOT_COORDINATE = /^[\w_.\-]+:[\w_.\-]+:[\w_.\-]+( \[S\])?$/;
+const ROOT_COORDINATE = /^[\w_.\-+]+:[\w_.\-+]+:[\w_.\-+]+( \[S\])?$/;
 
 // sbt 0.13 and 1.x print the dependency tree through the logger, so every line
 // starts with '[info] '. sbt 2 prints it straight to stdout with no prefix.

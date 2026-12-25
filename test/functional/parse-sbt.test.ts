@@ -93,6 +93,22 @@ test('parse `sbt dependencies` output: single configuration', async () => {
   ).toBe('2.5');
 });
 
+test('keeps a root coordinate whose version has +build metadata', () => {
+  const sbtOutput = [
+    '[info] com.example:demo-app_2.13:0.1.0+1-f9bfcb2e [S]',
+    '[info]   +-com.google.code.gson:gson:2.10.1',
+    '[info]   +-org.slf4j:slf4j-api:2.0.9',
+  ];
+  const depTree = parser.parse(sbtOutput, 'unused', 'unused', false);
+
+  expect(depTree.name).toBe('com.example:demo-app_2.13');
+  expect(depTree.version).toBe('0.1.0+1-f9bfcb2e');
+  expect(depTree.dependencies!['com.google.code.gson:gson'].version).toBe(
+    '2.10.1',
+  );
+  expect(depTree.dependencies!['org.slf4j:slf4j-api'].version).toBe('2.0.9');
+});
+
 describe('parse `sbt dependencyTree` output: sbt 2', () => {
   const sbt2Output = () =>
     fs
