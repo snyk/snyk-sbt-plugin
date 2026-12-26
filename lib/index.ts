@@ -286,6 +286,14 @@ function isSbt2OrLater(sbtVersion?: string): boolean {
   return !!version && version.major >= 2;
 }
 
+function usesLegacyInSyntax(sbtVersion?: string): boolean {
+  const version = sbtVersion ? semver.coerce(sbtVersion) : null;
+  return (
+    !!version &&
+    (version.major < 1 || (version.major === 1 && version.minor < 1))
+  );
+}
+
 export function buildArgs(
   sbtArgs,
   isCoursierProject?: boolean,
@@ -306,8 +314,13 @@ export function buildArgs(
     args.unshift('--server');
     args.push('set Global / asciiGraphWidth := 999999999; dependencyTree');
   } else {
-    // enhance sbt default output width from 40 chars to the max
-    args.push('set Global / asciiGraphWidth := 999999999');
+    // enhance sbt default output width from 40 chars to the max.
+    // Slash scoping was added in sbt 1.1; 0.13/1.0 need the old `in Global` form.
+    args.push(
+      usesLegacyInSyntax(sbtVersion)
+        ? 'set asciiGraphWidth in Global := 999999999'
+        : 'set Global / asciiGraphWidth := 999999999',
+    );
     args.push('dependencyTree'); // sbt native
   }
 
